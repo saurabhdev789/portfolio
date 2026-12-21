@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saurabh Saneja | React Native & Full-Stack Developer</title>
+    <meta name="description" content="Portfolio of Saurabh Saneja, a React Native & Full-Stack Developer based in Abohar, Punjab, India. Available for freelance and contract mobile & web projects.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Subtle Effects -->
+    <style>
+        /* Subtle radial glow background inspired by Linear / Vercel */
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.16) 0%, rgba(6, 182, 212, 0.08) 35%, rgba(2, 6, 23, 0) 70%);
+        }
+        
+        /* Glassmorphism navbar */
+        .glass-nav {
+            background: rgba(2, 6, 23, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Subtle grid pattern overlay */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 overflow-x-hidden">
+
+    <!-- Background Grid & Top Glow -->
+    <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
+    <div class="fixed top-0 left-0 right-0 h-[650px] hero-glow pointer-events-none z-0"></div>
+
+    <!-- 1. Navigation Bar -->
+    <header class="sticky top-0 z-50 glass-nav border-b border-slate-800/80 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Name -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center text-slate-950 font-bold text-sm shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                        S
+                    </div>
+                    <span class="text-lg font-bold tracking-tight text-white">
+                        Saurabh<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">.dev</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#services" class="hover:text-white transition-colors">Services</a>
+                    <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+                    <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+                    <a href="#tech-stack" class="hover:text-white transition-colors">Stack</a>
+                    <a href="#education" class="hover:text-white transition-colors">Education</a>
+                    <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop Hire Me CTA -->
+                <div class="hidden md:flex items-center">
+                    <a href="#contact" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/30 shadow-lg shadow-indigo-500/20 transition-all hover:-translate-y-0.5">
+                        Hire Me
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 transition-colors">
+                    <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur-xl px-4 pt-2 pb-5 space-y-2">
+            <a href="#services" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-slate-900">Services</a>
+            <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-slate-900">Projects</a>
+            <a href="#experience" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-slate-900">Experience</a>
+            <a href="#tech-stack" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-slate-900">Stack</a>
+            <a href="#education" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-slate-900">Education</a>
+            <a href="#contact" class="mobile-link block mt-2 px-3 py-2.5 rounded-lg text-center text-base font-semibold text-white bg-indigo-600 hover:bg-indigo-500">Hire Me</a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+
+        <!-- 2. Hero Section -->
+        <section class="pt-16 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="text-center max-w-4xl mx-auto">
+                <!-- Status Badge -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/70 text-xs sm:text-sm font-medium text-slate-300 mb-8 shadow-sm">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    </span>
+                    Available for Freelance & Contract Projects
+                </div>
+
+                <!-- Headline -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15] mb-6">
+                    Building High-Performance
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-400 to-cyan-400">
+                        Mobile & Full-Stack Web Apps.
+                    </span>
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="text-base sm:text-lg lg:text-xl text-slate-400 leading-relaxed max-w-2xl mx-auto mb-10">
+                    Hi, I'm <span class="text-slate-200 font-medium">Saurabh Saneja</span> — a React Native, Web & Full-Stack Developer with <span class="text-slate-200 font-medium">3+ years experience</span> shipping production apps with AI-accelerated workflows (<span class="text-cyan-400 font-medium">GitHub Copilot</span>, <span class="text-cyan-400 font-medium">OpenAI Codex</span>).
+                </p>
+
+                <!-- Primary CTAs + Quick Social Links -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+                    <a href="#projects" class="w-full sm:w-auto px-7 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-white bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-cyan-500 shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        View Live Apps
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        Hire Me / Contact
+                    </a>
+
+                    <!-- Social Icons -->
+                    <div class="flex items-center gap-2 sm:ml-2 pt-2 sm:pt-0">
+                        <a href="https://github.com/saurabhsaneja" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-11 h-11 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-indigo-500/50 transition-colors">
+                            <i class="fa-brands fa-github text-lg"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/saurabh-saneja-b4899b11a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-11 h-11 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-sky-400 hover:border-sky-500/50 transition-colors">
+                            <i class="fa-brands fa-linkedin-in text-lg"></i>
+                        </a>
+                        <a href="mailto:saurabhdev789@gmail.com" aria-label="Email" class="w-11 h-11 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/50 transition-colors">
+                            <i class="fa-regular fa-envelope text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Metric Bar -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto">
+                    <div class="px-4 py-3.5 rounded-xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-sm">
+                        <div class="text-white font-semibold text-sm sm:text-base">3+ Years Exp</div>
+                        <div class="text-xs text-slate-400 mt-0.5">Production Delivery</div>
+                    </div>
+                    <div class="px-4 py-3.5 rounded-xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-sm">
+                        <div class="text-white font-semibold text-sm sm:text-base">6+ Shipped Apps</div>
+                        <div class="text-xs text-slate-400 mt-0.5">Live Store Releases</div>
+                    </div>
+                    <div class="px-4 py-3.5 rounded-xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-sm">
+                        <div class="text-white font-semibold text-sm sm:text-base">iOS & Android + Web</div>
+                        <div class="text-xs text-slate-400 mt-0.5">Cross-Platform</div>
+                    </div>
+                    <div class="px-4 py-3.5 rounded-xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-sm">
+                        <div class="text-white font-semibold text-sm sm:text-base">Immediate Joiner</div>
+                        <div class="text-xs text-slate-400 mt-0.5">Freelance & Contract</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Services Section -->
+        <section id="services" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-slate-800/60">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="text-indigo-400 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-2">Services</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">What I Can Build For You</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">End-to-end engineering tailored for startups, agencies, and growing businesses.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: React Native & Expo Apps -->
+                <div class="group p-6 sm:p-7 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-indigo-500/50 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-mobile-screen-button text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">React Native & Expo Apps</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Cross-platform iOS & Android apps with Expo, custom push notifications, offline storage (WatermelonDB), RN version migrations, and Google Play / App Store releases.
+                    </p>
+                </div>
+
+                <!-- Card 2: Web & Full-Stack Development -->
+                <div class="group p-6 sm:p-7 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-globe text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Web & Full-Stack Development</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Responsive React & Expo Web interfaces integrated with Firebase, AWS Amplify, Cognito, GraphQL, and scalable full-stack workflows accelerated by Copilot & Codex.
+                    </p>
+                </div>
+
+                <!-- Card 3: API & Real-Time Integration -->
+                <div class="group p-6 sm:p-7 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-violet-500/50 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bolt text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">API & Real-Time Integration</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Seamless REST API integration with React Query & Swagger, Zustand/Redux state architecture, and live real-time communication powered by SignalR & WebSockets.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Featured Projects Section -->
+        <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-slate-800/60">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-14 gap-4">
+                <div>
+                    <p class="text-cyan-400 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-2">Portfolio</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Featured & Live Apps</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">Production mobile & web applications live on Google Play and the Apple App Store across mobility, media, edtech, and enterprise teams.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1: Magic Bees (Driver Rider App - Aditri Tech World) -->
+                <article class="flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-900/50 border border-indigo-500/40 shadow-lg shadow-indigo-500/5 hover:border-indigo-400 transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                <i class="fa-brands fa-google-play text-[10px] mr-1"></i> Live App
+                            </span>
+                            <span class="text-xs text-slate-400 font-medium">Aditri Tech World</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Magic Bees — Driver Rider App</h3>
+                        <ul class="text-slate-400 text-sm leading-relaxed space-y-1.5 mb-5 list-disc list-inside">
+                            <li>Cross-platform mobile & web apps using Expo (React Native).</li>
+                            <li>Push notifications with action buttons & custom icons.</li>
+                            <li>Real-time SignalR & WebSockets with Zustand & Swagger.</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">Expo / RN</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">Zustand</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">SignalR</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">WebSockets</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <a href="https://play.google.com/store/apps/details?id=com.magicbees&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors">
+                            <i class="fa-brands fa-google-play text-xs"></i>
+                            Google Play
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 2: Patrika Hindi News App (Qrusible) -->
+                <article class="flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-violet-500/40 transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                iOS & Android
+                            </span>
+                            <span class="text-xs text-slate-400 font-medium">Qrusible</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Patrika Hindi News App</h3>
+                        <ul class="text-slate-400 text-sm leading-relaxed space-y-1.5 mb-5 list-disc list-inside">
+                            <li>Built news app with AWS Amplify & Cognito auth.</li>
+                            <li>Integrated GraphQL APIs for real-time content feeds.</li>
+                            <li>Developed complex forms and analytics features.</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">AWS Amplify</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">Cognito</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">GraphQL</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <a href="https://play.google.com/store/apps/details?id=com.vserv.rajasthanpatrika" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold text-white bg-slate-800 hover:bg-indigo-600 border border-slate-700 transition-colors">
+                            <i class="fa-brands fa-google-play text-[11px]"></i>
+                            Google Play
+                        </a>
+                        <a href="https://apps.apple.com/in/app/patrika-hindi-news/id6471367685" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold text-white bg-slate-800 hover:bg-sky-600 border border-slate-700 transition-colors">
+                            <i class="fa-brands fa-app-store-ios text-xs"></i>
+                            App Store
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 3: MKRAD Project (Nile Technologies) -->
+                <article class="flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-indigo-500/40 transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                iOS & Android
+                            </span>
+                            <span class="text-xs text-slate-400 font-medium">Nile Technologies</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">MKRAD Project</h3>
+                        <ul class="text-slate-400 text-sm leading-relaxed space-y-1.5 mb-5 list-disc list-inside">
+                            <li>Cross-platform mobile app using Redux & Firebase.</li>
+                            <li>Implemented push notifications and live updates.</li>
+                            <li>Managed production Google Play & App Store releases.</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">React Native</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">Redux</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">Firebase</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <a href="https://play.google.com/store/apps/details?id=com.mkradproject&hl=en" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold text-white bg-slate-800 hover:bg-indigo-600 border border-slate-700 transition-colors">
+                            <i class="fa-brands fa-google-play text-[11px]"></i>
+                            Google Play
+                        </a>
+                        <a href="https://apps.apple.com/in/app/mkrad/id1546999295" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold text-white bg-slate-800 hover:bg-sky-600 border border-slate-700 transition-colors">
+                            <i class="fa-brands fa-app-store-ios text-xs"></i>
+                            App Store
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 4: Kiko Nation -->
+                <article class="flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/40 transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                iOS & Android
+                            </span>
+                            <span class="text-xs text-slate-400 font-medium">Live Release</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Kiko Nation</h3>
+                        <ul class="text-slate-400 text-sm leading-relaxed space-y-1.5 mb-5 list-disc list-inside">
+                            <li>Production React Native app shipped to iOS & Android.</li>
+                            <li>Responsive mobile UI with smooth navigation flows.</li>
+                            <li>Optimized performance and store deployment pipeline.</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">React Native</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">iOS</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">Android</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <a href="https://play.google.com/store/apps/details?id=com.kikonation.android" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold text-white bg-slate-800 hover:bg-indigo-600 border border-slate-700 transition-colors">
+                            <i class="fa-brands fa-google-play text-[11px]"></i>
+                            Google Play
+                        </a>
+                        <a href="https://apps.apple.com/us/app/kiko-nation/id6761198246" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold text-white bg-slate-800 hover:bg-sky-600 border border-slate-700 transition-colors">
+                            <i class="fa-brands fa-app-store-ios text-xs"></i>
+                            App Store
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 5: Cosmologo (Edumatica / White-labeled App) -->
+                <article class="flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-sky-500/40 transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                                White-Labeled
+                            </span>
+                            <span class="text-xs text-slate-400 font-medium">Edumatica</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Cosmologo</h3>
+                        <ul class="text-slate-400 text-sm leading-relaxed space-y-1.5 mb-5 list-disc list-inside">
+                            <li>Built Payroll, Payments, and Library modules.</li>
+                            <li>Created reusable component libraries across clients.</li>
+                            <li>Published white-labeled apps to the Google Play Store.</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">React Native</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">Redux</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">Firebase</span>
+                        </div>
+                    </div>
+                    <a href="https://play.google.com/store/apps/details?id=com.cosmologo.org" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-slate-800 hover:bg-indigo-600 border border-slate-700 transition-colors">
+                        <i class="fa-brands fa-google-play text-xs"></i>
+                        Google Play
+                    </a>
+                </article>
+
+                <!-- Project 6: Spinny RM Hub (Codevyasa) -->
+                <article class="flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/40 transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                                Enterprise
+                            </span>
+                            <span class="text-xs text-slate-400 font-medium">Codevyasa</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Spinny RM Hub</h3>
+                        <ul class="text-slate-400 text-sm leading-relaxed space-y-1.5 mb-5 list-disc list-inside">
+                            <li>Migrated React Native from 0.73 to 0.76 cleanly.</li>
+                            <li>Resolved WatermelonDB sync & stability issues.</li>
+                            <li>Integrated REST APIs with React Query & AI tools.</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">React Native</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">WatermelonDB</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/80 text-slate-300 border border-slate-700/60">React Query</span>
+                        </div>
+                    </div>
+                    <div class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-slate-400 bg-slate-950/60 border border-slate-800">
+                        <i class="fa-solid fa-lock text-[11px]"></i>
+                        Internal Enterprise App
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. Tech Stack Section -->
+        <section id="tech-stack" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-slate-800/60">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="text-indigo-400 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-2">Skills & Tools</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Tech Stack</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">Modern, battle-tested technologies for shipping fast and scaling reliably.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Mobile & Cross-Platform -->
+                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-indigo-400 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-mobile-screen"></i> Mobile & Cross-Platform
+                    </h3>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-indigo-500/60 transition-colors">React Native</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-indigo-500/60 transition-colors">Expo</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-indigo-500/60 transition-colors">JavaScript</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-indigo-500/60 transition-colors">TypeScript</span>
+                    </div>
+                </div>
+
+                <!-- Web & Backend -->
+                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-violet-400 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-database"></i> Web & Backend
+                    </h3>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-violet-500/60 transition-colors">Firebase</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-violet-500/60 transition-colors">AWS Amplify</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-violet-500/60 transition-colors">Cognito</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-violet-500/60 transition-colors">REST APIs</span>
+                    </div>
+                </div>
+
+                <!-- State, Data & Real-Time -->
+                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-cyan-400 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group"></i> State / Data & Real-Time
+                    </h3>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-cyan-500/60 transition-colors">Redux</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-cyan-500/60 transition-colors">Zustand</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-cyan-500/60 transition-colors">React Query</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-cyan-500/60 transition-colors">WatermelonDB</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-cyan-500/60 transition-colors">GraphQL</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-cyan-500/60 transition-colors">Swagger</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-cyan-500/60 transition-colors">SignalR</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-cyan-500/60 transition-colors">WebSockets</span>
+                    </div>
+                </div>
+
+                <!-- AI Tools & DevOps -->
+                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-emerald-400 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> AI Tools & DevOps
+                    </h3>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-emerald-500/60 transition-colors">GitHub Copilot</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-emerald-500/60 transition-colors">OpenAI Codex</span>
+                        <span class="px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-950 border border-slate-700/80 text-slate-200 hover:border-emerald-500/60 transition-colors">Git / GitHub</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Experience Timeline Section -->
+        <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-slate-800/60">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="text-cyan-400 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-2">Career Journey</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Experience Timeline</h2>
+            </div>
+
+            <div class="relative border-l border-slate-800 ml-3 sm:ml-6 space-y-10">
+                <!-- Item 1: Aditri Tech World -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-indigo-500 ring-4 ring-slate-950"></span>
+                    <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/60 border border-indigo-500/30 hover:border-indigo-500/50 transition-colors">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                            <h3 class="text-lg font-bold text-white">React Native Developer <span class="text-cyan-400">— Aditri Tech World</span></h3>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 w-fit">Oct 2025 – Apr 2026</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">Built the cross-platform Driver Rider / Magic Bees app using Expo, React Native, SignalR, WebSockets, Zustand, Swagger, and custom push notifications with action buttons.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Codevyasa -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-slate-700 ring-4 ring-slate-950"></span>
+                    <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-slate-700 transition-colors">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                            <h3 class="text-lg font-bold text-white">React Native Developer <span class="text-cyan-400">— Codevyasa</span></h3>
+                            <span class="text-xs font-medium text-slate-400">Dec 2024 – Feb 2025</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">Worked on Spinny RM Hub; migrated React Native from 0.73 to 0.76, resolved WatermelonDB issues, and integrated REST APIs with React Query.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3: Qrusible -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-slate-700 ring-4 ring-slate-950"></span>
+                    <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-slate-700 transition-colors">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                            <h3 class="text-lg font-bold text-white">Contract React Native Developer <span class="text-cyan-400">— Qrusible</span></h3>
+                            <span class="text-xs font-medium text-slate-400">Mar 2024 – Jun 2024</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">Built the Patrika News App with AWS Amplify, Cognito, and GraphQL, including complex forms and analytics features.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4: Nile Technologies -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-slate-700 ring-4 ring-slate-950"></span>
+                    <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-slate-700 transition-colors">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                            <h3 class="text-lg font-bold text-white">React Native Developer <span class="text-cyan-400">— Nile Technologies</span></h3>
+                            <span class="text-xs font-medium text-slate-400">Aug 2022 – Nov 2023</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">Delivered the MKRAD Project using Redux and Firebase, implemented push notifications, and deployed to the Google Play Store.</p>
+                    </div>
+                </div>
+
+                <!-- Item 5: Edumatica -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-slate-700 ring-4 ring-slate-950"></span>
+                    <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-slate-700 transition-colors">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                            <h3 class="text-lg font-bold text-white">React Native Developer <span class="text-cyan-400">— Edumatica</span></h3>
+                            <span class="text-xs font-medium text-slate-400">Nov 2021 – Jul 2022</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">Built Payroll, Payments, and Library modules, created reusable components, and published white-labeled apps.</p>
+                    </div>
+                </div>
+
+                <!-- Item 6: Freelance WordPress Developer -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-slate-700 ring-4 ring-slate-950"></span>
+                    <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-slate-700 transition-colors">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                            <h3 class="text-lg font-bold text-white">Freelance WordPress Developer</h3>
+                            <span class="text-xs font-medium text-slate-400">Jun 2016 – Jun 2019</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">Designed and deployed custom WordPress websites for independent clients and small businesses.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Education Section -->
+        <section id="education" class="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-slate-800/60">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="text-indigo-400 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-2">Academic Background</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Education</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-indigo-500/40 transition-colors">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-4">
+                        <i class="fa-solid fa-graduation-cap text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">PG Diploma in Big Data Technologies</h3>
+                    <p class="text-sm text-cyan-400 font-medium mt-1">CDAC Bangalore</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/40 transition-colors">
+                    <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-4">
+                        <i class="fa-solid fa-university text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">B.Tech in Electronics & Communication</h3>
+                    <p class="text-sm text-cyan-400 font-medium mt-1">MNNIT Allahabad</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Contact / "Let's Build Together" Section -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-slate-800/60">
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
+                <!-- Left Info Column -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div>
+                        <p class="text-indigo-400 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-2">Get In Touch</p>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Let's Build Together</h2>
+                        <p class="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">
+                            Have a React Native app, web platform, or migration in mind? Reach out directly or send a message using the form.
+                        </p>
+                    </div>
+
+                    <!-- Direct Contact Info Cards -->
+                    <div class="space-y-4">
+                        <a href="mailto:saurabhdev789@gmail.com" class="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 hover:border-indigo-500/40 flex items-start gap-4 transition-colors">
+                            <div class="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400 font-medium">Email</div>
+                                <div class="text-sm font-semibold text-white mt-0.5 break-all">saurabhdev789@gmail.com</div>
+                            </div>
+                        </a>
+
+                        <a href="tel:+919988737878" class="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/40 flex items-start gap-4 transition-colors">
+                            <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400 font-medium">Phone</div>
+                                <div class="text-sm font-semibold text-white mt-0.5">+91 99887-37878</div>
+                            </div>
+                        </a>
+
+                        <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400 font-medium">Location</div>
+                                <div class="text-sm font-semibold text-white mt-0.5">Gurgaon / Abohar, India</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Available immediately for remote & contract work</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 pt-1">
+                            <a href="https://github.com/saurabhsaneja" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900/60 border border-slate-800/80 hover:border-indigo-500/40 text-sm font-medium text-slate-200 flex items-center justify-center gap-2 transition-colors">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
+                            <a href="https://www.linkedin.com/in/saurabh-saneja-b4899b11a/" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900/60 border border-slate-800/80 hover:border-sky-500/40 text-sm font-medium text-slate-200 flex items-center justify-center gap-2 transition-colors">
+                                <i class="fa-brands fa-linkedin-in"></i> LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Inquiry Form Column -->
+                <div class="lg:col-span-3">
+                    <form id="contact-form" class="p-6 sm:p-8 rounded-2xl bg-slate-900/70 border border-slate-800/80 shadow-xl space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-xs font-medium text-slate-300 mb-2">Your Name</label>
+                                <input type="text" id="name" name="name" required placeholder="Jane Doe" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-medium text-slate-300 mb-2">Email Address</label>
+                                <input type="email" id="email" name="email" required placeholder="jane@company.com" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="project-type" class="block text-xs font-medium text-slate-300 mb-2">Project Type</label>
+                            <select id="project-type" name="project-type" required class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700/80 text-white text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors">
+                                <option value="" disabled selected>Select a project type...</option>
+                                <option value="Mobile App (iOS & Android)">Mobile App (iOS & Android)</option>
+                                <option value="Website / Web Application">Website / Web Application</option>
+                                <option value="Full-Stack App & Backend API">Full-Stack App & Backend API</option>
+                                <option value="App Upgrade, Fixes or Performance Help">App Upgrade, Fixes or Performance Help</option>
+                                <option value="Contract / Full-Time Role">Contract / Full-Time Role</option>
+                                <option value="Not Sure Yet / General Inquiry">Not Sure Yet / General Inquiry</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs font-medium text-slate-300 mb-2">Project Details</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Tell me about your timeline, goals, and features..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 shadow-lg shadow-indigo-500/20 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-paper-plane"></i>
+                            Send Project Inquiry
+                        </button>
+
+                        <p class="text-[11px] text-slate-500 text-center">
+                            <i class="fa-solid fa-circle-info mr-1"></i> Static demo form ready for <span class="text-slate-400">Formspree</span> or <span class="text-slate-400">Web3Forms</span> integration on GitHub Pages / Vercel.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. Footer -->
+    <footer class="relative z-10 border-t border-slate-800/80 bg-slate-950/90 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-slate-400">© 2026 Saurabh Saneja. All rights reserved.</p>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs text-slate-400">
+                <i class="fa-solid fa-cloud text-indigo-400"></i>
+                Deployable on GitHub Pages & Vercel
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Confirmation Toast (Client-Side) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 ease-out max-w-sm">
+        <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-900 border border-emerald-500/40 shadow-2xl shadow-emerald-500/10">
+            <div class="w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <h4 class="text-sm font-semibold text-white">Message Sent!</h4>
+                <p id="toast-message" class="text-xs text-slate-400 mt-0.5">Thanks for reaching out. Saurabh will reply to your inquiry shortly.</p>
+            </div>
+            <button id="toast-close" aria-label="Close notification" class="text-slate-500 hover:text-white ml-2">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript for Mobile Menu & Form Toast -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            menuIcon.className = isHidden ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-xl';
+            });
+        });
+
+        // Contact Form Client-Side Toast Handler
+        const contactForm = document.getElementById('contact-form');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        const toastClose = document.getElementById('toast-close');
+        let toastTimeout;
+
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(hideToast, 5000);
+        }
+
+        function hideToast() {
+            toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+            toast.classList.remove('translate-y-0', 'opacity-100');
+        }
+
+        toastClose.addEventListener('click', hideToast);
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const projectType = document.getElementById('project-type').value;
+
+            showToast(`Thanks, ${name}! Your "${projectType}" inquiry has been captured.`);
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
